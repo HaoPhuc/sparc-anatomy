@@ -287,7 +287,8 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 }
 #card #spreadWrap .sl-head,#card #oSpread{font-size:12px}
 #card #bOuterVessel:disabled{opacity:.6;cursor:default}
-@media(max-width:360px){#card #spreadWrap{flex:1 1 100%;margin-top:6px}}
+@media(max-width:520px){#card #toolbar #rowExplore #spreadWrap{flex:1 1 100%;height:44px;margin-top:4px}}
 [data-theme=dark] #inspPanel #inspBody .why{margin-top:6px}
 #inspBody .lawson .pt.projected{fill:var(--card,#141922);stroke-dasharray:2.4 1.8;stroke-width:2}
 #inspBody .lawson .pt.own.projected{stroke:var(--hi)}
+@media(min-height:861px){[data-theme=dark] #inspPanel #inspBody .why{padding-block:6px}}
