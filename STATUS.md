@@ -7,7 +7,7 @@ Updated 2026-12-28.
 - Geometry, sourced data, size comparison with ITER, page text, artwork.
 - Independent review done and its findings worked in.
 - README, AGENTS, THIRD-PARTY, hub entry and transparent hub images.
-- Last runs on the packed version: data check in release mode, smoke 196, parity 68 of 68, layout gate 2,970 in four themes, offline copy. All without failures.
+- Last runs on the packed version: data check in release mode, smoke 196, parity 76 of 76, layout gate 2,970 in four themes, offline copy. All without failures.
 - Screenshots looked at in four themes at 1440x900 and 390x844.
 
 ## Next
