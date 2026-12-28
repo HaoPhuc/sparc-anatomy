@@ -1,0 +1,115 @@
+{
+  "families": {
+    "id": "sparc",
+    "code": null,
+    "name": "High-Field Tokamak",
+    "deviceName": "SPARC",
+    "topology": "spherical",
+    "group": "tokamak",
+    "field": "spherical",
+    "fieldTag": "HTS magnets · 12.2 T design",
+    "accent": "#6a5cff",
+    "keyFigure": [
+      "12.2 T",
+      "design field on axis"
+    ],
+    "hero": "/heroes/hero-sparc-cutaway.webp",
+    "heroSmall": "/heroes/hero-sparc-cutaway-900.webp",
+    "heroThumb": "/heroes/hero-sparc-cutaway-240.webp",
+    "heroAlt": "SPARC cut open to show the pink plasma with an X-point at the top and bottom, steel D-shaped coils, copper-coloured ring coils and the round cryostat",
+    "heroCaption": "SPARC · High-field tokamak",
+    "status": "Local",
+    "live": false,
+    "external": true,
+    "href": null,
+    "actionLabel": "Open 3D study",
+    "summary": "Compact tokamak in assembly in Devens, Massachusetts. No plasma yet. Its superconducting coils are designed for 12.2 T, so the plasma can be far smaller than ITER's. The study shows the published 2020 design, opens a field coil into its 16 pancakes and compares the size with ITER.",
+    "lawson": {
+      "t": 20,
+      "n": 6.2e+21,
+      "year": "projected",
+      "source": "arXiv:2505.03834",
+      "projected": true
+    },
+    "aspect": null,
+    "shortName": "SPARC"
+  },
+  "devices": {
+    "id": "sparc",
+    "name": "SPARC",
+    "kind": "High-field tokamak",
+    "topology": "spherical",
+    "sync": false,
+    "url": null,
+    "status": "local",
+    "description": "Anatomy of SPARC, the compact tokamak of Commonwealth Fusion Systems in Devens, Massachusetts, in its published 2020 design. The machine is in assembly and has not made a plasma in any source opened. Open the cutaway, compare its plasma with ITER's, and spread a field coil into its 16 pancakes. Ports, supports and the cryostat wall are schematic. Reference only.",
+    "repo": null,
+    "thumb": "/heroes/hero-sparc-cutaway-900.webp",
+    "thumbLabel": "SPARC cut open to show the pink plasma with an X-point at the top and bottom, steel D-shaped coils, copper-coloured ring coils and the round cryostat",
+    "views": {
+      "cutaway": {
+        "src": "/heroes/hero-sparc-cutaway.webp",
+        "label": "Cutaway",
+        "caption": "One third of the machine opened, from the cryostat to the plasma. The cryostat wall is schematic.",
+        "fit": "whole"
+      },
+      "exploded": {
+        "src": "/heroes/sparc-exploded.webp",
+        "label": "Exploded",
+        "caption": "Field coils, ring coils, vessel sectors and ports moved apart. The cryostat is left out.",
+        "fit": "whole"
+      },
+      "detail": {
+        "src": "/heroes/sparc-coil.webp",
+        "label": "Field coil",
+        "caption": "One of 18 field coils: case, 16 pancakes and a reduced number of drawn turns.",
+        "fit": "whole"
+      }
+    },
+    "specs": [
+      [
+        "Major / minor radius",
+        "1.85 m / 0.57 m"
+      ],
+      [
+        "Field on axis, design",
+        "12.2 T · 18 HTS coils"
+      ],
+      [
+        "Plasma current, design",
+        "8.7 MA"
+      ],
+      [
+        "Fusion power, projected",
+        "140 MW at Q ≈ 11"
+      ]
+    ],
+    "links": []
+  },
+  "accent": "#6a5cff",
+  "keyFigure": [
+    "12.2 T",
+    "design field on axis"
+  ],
+  "lawson": {
+    "t": 20,
+    "n": 6.2e+21,
+    "year": "projected",
+    "source": "arXiv:2505.03834",
+    "projected": true
+  },
+  "sources": {
+    "Design values, power and gain": "https://doi.org/10.1017/S0022377820001257",
+    "Status": "https://blog.cfs.energy/how-cfs-will-rev-up-our-sparc-tokamak-for-its-q1-fusion-moment/",
+    "Triple product": "https://arxiv.org/abs/2505.03834"
+  },
+  "notes": {
+    "projected": "Fusion power, gain and the Lawson point are projections. Keep the word projected wherever they are shown.",
+    "gain": "The 2020 overview gives a gain of 11 with the simple method and 9 with the detailed one.",
+    "lawson": "The chart paper takes the ion density as equal to the electron density. With 85% fuel ions, as in the design, the point is about 5.2e21.",
+    "field": "The value spherical follows the entries of the other tokamaks in the hub.",
+    "accent": "A proposal: indigo, 4.6:1 on black. The nearest hub colours are 49 away in CIELAB (Magnum-PSI and W7-X).",
+    "links": "code, href, url and repo are null because nothing has been published. The hub session sets the code, status and links.",
+    "images": "The files are in this folder. The /heroes/ paths assume they are copied to the hub's public/heroes."
+  }
+}

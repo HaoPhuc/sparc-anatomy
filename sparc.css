@@ -279,5 +279,15 @@ dialog header{display:flex;align-items:center;justify-content:space-between;font
 #inspBody .why span{display:block;font:400 13px/1.4 var(--sans);color:var(--muted)}
 #inspBody .why strong{display:block;color:var(--hi-text);font:600 13px/1.35 var(--sans);margin-bottom:2px}
 #inspBody .why:hover strong{text-decoration:underline}
+/* Low windows keep one line, so the parts list and the footer stay in view. */
+@media(min-width:961px) and (max-height:860px){
+ #inspPanel #inspBody .why{margin-top:6px;padding:4px 10px;min-height:32px}
+ #inspBody .why .sizes,#inspBody .why span span{display:none}
+ #inspBody .why strong{margin:0}
+}
+#card #spreadWrap .sl-head,#card #oSpread{font-size:12px}
+#card #bOuterVessel:disabled{opacity:.6;cursor:default}
+@media(max-width:360px){#card #spreadWrap{flex:1 1 100%;margin-top:6px}}
+[data-theme=dark] #inspPanel #inspBody .why{margin-top:6px}
 #inspBody .lawson .pt.projected{fill:var(--card,#141922);stroke-dasharray:2.4 1.8;stroke-width:2}
 #inspBody .lawson .pt.own.projected{stroke:var(--hi)}

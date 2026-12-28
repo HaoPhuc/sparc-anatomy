@@ -1174,6 +1174,7 @@ function setExplode(on,frame=true) {
   announce(state.explode ? 'Exploded, without the cryostat' : 'Assembled');
   // An explicit action may move the camera; once the user has turned the view, it stays where they put it.
   if (iso.part) frameIsolated(0.6); else if (frame&&homed) {frameParts(pieces,1.08);startGlide(.8)}
+  syncVessel();
   dirty = true;
 }
 function setSpread(v) {
@@ -1508,9 +1509,10 @@ function setVisibility(parts, show) {
 }
 function syncVessel() {
   if (!vessel) return;
-  const n = vessel.parts.filter(p => !hiddenParts.has(p.id)).length;
+  const out = state.explode && !iso.part && !ENCLOSURE.has(state.select), n = out ? 0 : vessel.parts.filter(p => !hiddenParts.has(p.id)).length;
+  vesselButton.disabled = out;
   vesselButton.setAttribute('aria-pressed', n === 0 ? 'false' : n === vessel.parts.length ? 'true' : 'mixed');
-  vesselButton.title = (n ? 'Hide ' : 'Show ') + vessel.names + ' (H)';
+  vesselButton.title = out ? vessel.names + ' is left out of the exploded view' : (n ? 'Hide ' : 'Show ') + vessel.names + ' (H)';
 }
 if (vessel) {
   vesselButton.hidden = false;

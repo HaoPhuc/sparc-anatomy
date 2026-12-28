@@ -42,13 +42,13 @@
     ['Major radius, design','1.85 m','S1'],['Minor radius, design','0.57 m','S1'],['Plasma current, design','8.7 MA','S1'],['Elongation and triangularity, design','1.97 and 0.54','S1'],
     ['Fusion power, projected','140 MW','S1'],['Fusion power, computer prediction','About 100 MW','S2'],['Fusion gain Q, projected','11','S1'],['Fusion gain Q, computer prediction','9.0','S2'],['Mission','Q above 2','S1'],
     ['Flat part of the pulse, design','10 s','S1'],['Mean temperature, projected','7.3 keV','S1'],['Energy confinement time, projected','0.77 s','S1'],
-    ['Outline drawn','Figure 2, ±0.5 cm','S1'],['Volume against ITER','About 2%','S1'],['Volume of ITER','830 m³','S20'],['Drawn volume','About 19 m³ from the mesh',d]
+    ['Outline drawn','Figure 2, ±0.5 cm','S1'],['Volume against ITER','About 2%','S1'],['Volume of ITER','830 m³','S20'],['Volume against ITER, 2023 paper','About 1 ÷ 35 = 2.9%','S3'],['Drawn volume','About 20 m³ from the mesh, without the legs',d]
   ],'Two methods give two gains. The simple one gives 11 and the detailed one gives 9. Both are projections. The outline closes on two X-points, so heat leaves at the top and at the bottom.','spec');
   sheet('plasma','Plasma boundary',[['X-points drawn','R 1.535 m, Z ±1.125 m, figure 2','S1'],['Legs drawn','4, to the targets in figure 2','S1'],['Colour','Pink edge, clear core',a]],'The X-points are where the field lines cross and open towards the divertors.');
 
   part('divertor','Divertors','inside',36,'#7f8ea1','Heat and particles that leave the plasma follow field lines to these targets, at the top and at the bottom.',[
     ['Divertors','2, upper and lower','S1'],['Form','Continuous around the ring, tightly baffled','S1'],['Target surfaces','Figure 2, ±0.5 cm','S1'],
-    ['Heat flow along the field, unprotected','More than 10 GW/m²','S4'],['Cooling during a pulse','None: the tiles store the heat','S4'],['Strike point sweep','About 1 Hz','S4'],
+    ['Heat flow along the field, unprotected','More than 10 GW/m²','S4'],['Cooling during a pulse','None: the tiles store the heat','S4'],['Strike point sweep','About 1 Hz in the abstract, 0.8 Hz in the design section','S4'],
     ['Material, 2020','Tungsten or carbon, not decided','S4'],['Material, 2026','Tungsten and tungsten alloys','S24'],['Sectors drawn','2 × 18 = 36',d],['Tile modules, as built',null,u],['Fixings to the vessel',null,u]
   ],'A small machine has small targets, so the same heat lands on less tile. The design sweeps the hot line back and forth to spread it. The names of the surfaces here are ours.');
   sheet('divertor','Inner target',[['Outline',fig,'S1'],['Swept area','About 2.6 m²','S4'],['Tile thickness drawn','24 mm',a]],'Takes the inner leg of the plasma edge.');
@@ -82,13 +82,14 @@
   // ---------- Magnets ----------
   part('tf','Toroidal field coils','field',18,'#d6d9df','18 D-shaped superconducting coils. They make the strong field that lets SPARC be small.',[
     ['Field on axis, design','12.2 T','S1'],['Coils','18',['S1','S9']],['Highest field on the conductor, 2021 design','23 T in the table, about 22 T in the text','S3'],
+    ['Highest field in the winding pack, 2024 paper','25 T','S21'],
     ['Superconductor','REBCO, a high-temperature superconductor',['S1','S3']],['Pancakes per coil','16',['S3','S9']],['Turns per coil, 2021 design','200','S3'],['Current, 2021 design','31.3 kA','S3'],
     ['Cross-check of the field','2π × 1.85 m × 12.2 T ÷ µ₀ ÷ 18 coils = 6.27 MA; 200 × 31.3 kA = 6.26 MA',d],
     ['Coil size, 2021 design','3.0 × 4.3 m','S3'],['Drawn size','2.99 × 4.32 m, from figure 2','S1'],['Weight, 2021 design','18,025 kg','S3'],['Weight of the first magnet, 2025','24 tons','S9'],
     ['REBCO tape per coil, 2021 design','270 km','S3'],['Temperature, 2021 design','8 to 17 K','S3'],['Helium temperature, 2026','8 K','S12'],['Stored energy per coil, 2021 design','316 MJ','S3'],
     ['Width around the ring drawn','31 cm',a]
   ],'The size in the 2021 table matches the 2020 figure. The two weights come from different years, and the owner does not say which ton is meant. “Open a field coil” spreads its 16 pancakes.','spec');
-  sheet('tf','Radial plates',[['Number','16 per coil',['S3','S9']],['Form','Flat steel plate with a spiral groove','S9'],['Steel in the model coil','Nitronic 40','S3'],['Pack section','6.26 MA ÷ 94 A/mm² = 666 cm²',d],['Plate thickness drawn','15.6 mm on the outer side',a]],'The turns are not insulated from each other. If a part of the tape fails, the current can cross the steel. The plates follow the D shape, and the inner leg is a wedge.');
+  sheet('tf','Radial plates',[['Number','16 per coil',['S3','S9']],['Form','Flat steel plate with a spiral groove','S9'],['Steel in the model coil','Nitronic 40','S3'],['Pack section','6.26 MA ÷ 94 A/mm² = 666 cm²',d],['Plate thickness drawn','14.3 mm on the outer side, one every 15.5 mm',a]],'The turns are not insulated from each other. If a part of the tape fails, the current can cross the steel. The plates follow the D shape, and the inner leg is a wedge.');
   sheet('tf','REBCO turns',[['Turns per pancake','200 ÷ 16 = 12.5',d],['Turns drawn','12 rings, not a spiral',a],['Tape','Stacked in the groove, not twisted','S9'],['Fill in the model coil','Solder','S3']],'The copper colour marks where the current runs. The real tape stack is narrower than the bands drawn.');
   sheet('tf','Case body',[['Function','Holds the pancake stack','S22'],['Steel in the model coil','Nitronic 50','S3'],['Wall drawn','30 mm',a],['Welds and joints',null,u]],'The owner builds the case in two halves and welds them shut.');
   sheet('tf','Case cover',[['Form drawn','Flat lid',a],['Real split line',null,u]],'In this drawing the case opens on one flat side so that the stack can be seen.');
@@ -113,13 +114,13 @@
 
   part('efcc','Error field correction coils','field',18,'#b85231','Picture-frame coils around the vessel. They cancel small errors in the magnetic field.',[
     ['Rows','3: upper, midplane and lower',['S1','S16']],['Coils per row','6','S16'],['Turns, upper, midplane and lower','100, 92 and 100','S16'],['Position in the cross-section',fig,'S1'],['Span of each frame drawn','55°',a]
-  ],'The 2026 paper confirms three rows of six. Its positions are in a figure that was not used here.');
+  ],'The 2026 paper confirms three rows of six. It gives the rows as angles of 59°, 0° and −59° from the midplane. The drawing keeps the positions of 2020.');
   sheet('efcc','Picture-frame coil',[['Section','8 × 8 cm, figure 2','S1'],['Corners drawn','Square',a]],'One bar stands for all turns.');
 
   // ---------- Vessel and structure ----------
   part('vessel','Vacuum vessel','boundary',18,'#9babbc','A double-walled steel ring. It holds the vacuum around the plasma and carries everything inside.',[
     ['Walls','2, with gas between them for heating and cooling','S1'],['Shielding between the walls','About half of the space','S1'],['Outline',fig,'S1'],
-    ['Weight, 2026','96 tons, two halves of 48 tons',['S24','S7']],['Halves','2, both on site by April 2026','S10'],['Sectors drawn','18, to show the repeat',a],['Skin thickness drawn','20% of the wall',a],['Wall thickness',null,u],['Steel grade',null,u]
+    ['Weight, 2026','96 tons, two halves of 48 tons',['S24','S7']],['Halves','2, both on site by April 2026','S10'],['Sectors drawn','18, to show the repeat',a],['Skin thickness drawn','20% of the wall',a],['Wall thickness',null,u],['Steel in a 2024 model','Nitronic, a model input','S17'],['Steel grade, as built',null,u]
   ],'The real vessel comes as two half rings, each with nine D coils around it. They will be welded together after they are fitted out. The 18 seams here only help you to lift one sector out.','spec');
   sheet('vessel','Outer wall',[['Corners',fig,'S1'],['Corners drawn','Sharp folds',a]],'The outer face turns towards the D coils.');
   sheet('vessel','Inner wall',[['Corners',fig,'S1'],['Corners drawn','Sharp folds',a]],'The inner face carries the tiles, the limiters and the antennas.');
@@ -160,10 +161,10 @@
   // ---------- Heating ----------
   part('icrh','Ion cyclotron antennas','heating',12,'#aa8045','Radio waves from these antennas heat the plasma. SPARC uses no particle beams.',[
     ['Antennas, 2020 baseline','12, in 6 ports','S5'],['Straps per antenna','4','S5'],['Frequency','About 120 MHz','S5'],['Power to the plasma, design','Up to 25 MW','S1'],['Power in the first campaign, 2024 plan','Less than 10 MW','S26'],['Power per antenna, 2020','About 2 MW','S5'],['Total of 12 antennas','12 × 2 = 24 MW',d],
-    ['Tilt of the straps','About 10°, along the field','S5'],['Envelope',fig,'S1'],['Ports used',null,u],['Ports drawn','Every third one',a]
+    ['Tilt of the straps','About 10°, along the field','S5'],['Front and back, radial',fig,'S1'],['Height, 2020 concept','About 35 cm','S5'],['Height drawn','36 cm',a],['Ports used',null,u],['Ports drawn','Every third one',a]
   ],'Each port holds one antenna above and one below the midplane, mounted on the vessel wall. The paper has a backup plan: three-strap antennas that slide in through a port.');
   sheet('icrh','Faraday screen',[['Bars drawn','15 rows',a]],'The bars let the wave through and shield the straps from the plasma.');
-  sheet('icrh','Current straps',[['Number','4 per antenna','S5'],['Feed','At the ends, grounded in the middle','S5'],['Width drawn','8 cm',a]],'Alternating current in the straps launches the wave.');
+  sheet('icrh','Current straps',[['Number','4 per antenna','S5'],['Feed','At the ends, grounded in the middle','S5'],['Width and spacing, 2020 concept','8 cm, every 18.5 cm','S5']],'Alternating current in the straps launches the wave.');
   sheet('icrh','Antenna box',[['Shape drawn','Simplified box',a]],'Feed lines behind the box are left out.');
 
   const JOINS=[
@@ -176,6 +177,7 @@
     ['plasma','divCoils','These coils steer the X-points and the legs.','S1'],
     ['plasma','stability','Fast coils stop the plasma from slipping up or down.','S17'],
     ['plasma','efcc','Small currents here cancel errors in the main field.','S16'],
+    ['tf','efcc','The coils are mounted on the inner side of the D coils. The brackets are not drawn.','S16'],
     ['plasma','icrh','Waves cross the gap between antenna and plasma.','S5'],
     ['divertor','vessel','The targets stand in the top and the bottom of the vessel. The mounts are not drawn.',a],
     ['wall','vessel','The tiles stand in front of the inner wall of the vessel.','S1'],
@@ -251,14 +253,14 @@
     lead:'Plasma cross-sections on one scale, with the machine axis on the left. Both outlines are drawn from four design numbers: major radius, minor radius, elongation and triangularity. Both gains are projections, 11 for SPARC and 10 for ITER.',
     machines:[{name:'SPARC',kind:'own',R:1.85,a:.57,kappa:1.97,delta:.54,B:12.2},{name:'ITER',kind:'ref',R:6.2,a:2,kappa:1.85,delta:.48,B:5.3}],
     steps:[
-      ['1. A strong field holds tighter','Charged particles circle around the field lines. Twice the field makes the circles half as wide, so the plasma can shrink too. What counts is size times field. Minor radius times field is 0.57 × 12.2 = 7.0 T m for SPARC and 2.0 × 5.3 = 10.6 T m for ITER. On that measure SPARC is two thirds of ITER, not one third.',['S1']],
-      ['2. A strong field allows more pressure','The field can hold plasma pressure up to a small share of its own pressure, and that grows with the square of the field. Fusion power per volume grows with the square of the plasma pressure. Together that is the fourth power: (12.2 ÷ 5.3)⁴ = 28. SPARC plans to use only part of this. Its design gives about 7 MW per cubic metre, ITER’s gives 500 ÷ 830 = 0.6.',['S1','S20']],
+      ['1. A strong field holds tighter','Charged particles circle around the field lines. Twice the field makes the circles half as wide, so the plasma can shrink too. What counts is size times field. Minor radius times field is 0.57 × 12.2 = 7.0 T m for SPARC and 2.0 × 5.3 = 10.6 T m for ITER. On that measure SPARC is two thirds of ITER. By size alone it is less than a third.',['S1',d]],
+      ['2. A strong field allows more pressure','The field can hold plasma pressure up to a small share of its own pressure, and that grows with the square of the field. Fusion power per volume grows with the square of the plasma pressure. Together that is the fourth power: (12.2 ÷ 5.3)⁴ = 28. SPARC plans to use only part of this. Its design gives about 7 MW per cubic metre, ITER’s gives 500 ÷ 830 = 0.6.',['S1','S20',d]],
       ['3. New tape makes the field possible','ITER’s coils use Nb₃Sn, which works up to about 13 T on the conductor. That leaves 5 to 6 T in the plasma. REBCO tape still carries current above 20 T. A model coil proved it in 2021: it reached 20.1 T.',['S1','S3']],
-      ['4. The price of being small','The field pushes on the coils with 59 MPa at 12.2 T, against 11 MPa at 5.3 T (B² ÷ 2µ₀, on the axis). The exhaust heat lands on small targets. There is little room for shielding, so neutrons heat the cold coils. SPARC is planned for pulses of 10 s, ITER for 400 s.',['S1','S3','S4']]
+      ['4. The price of being small','The magnetic pressure in the plasma centre is 59 MPa, against 11 MPa in ITER (B² ÷ 2µ₀). At the coils the field is higher, so the push is larger still. The exhaust heat lands on small targets. There is little room for shielding, so neutrons heat the cold coils. SPARC is planned to hold full current for 10 s in a pulse of about 25 s. ITER plans to hold it for 400 s.',['S1','S4',d]]
     ],
     rows:[
       ['Field on axis','SPARC 12.2 T · ITER 5.3 T','S1'],['Major radius','SPARC 1.85 m · ITER 6.2 m','S1'],['Minor radius','SPARC 0.57 m · ITER 2.0 m','S1'],['Plasma current','SPARC 8.7 MA · ITER 15 MA','S1'],
-      ['Fusion power, projected','SPARC 140 MW · ITER 500 MW','S1'],['Fusion gain, projected','SPARC 11 · ITER 10','S1'],['Plasma volume, SPARC against ITER','About 2%','S1'],['Plasma volume, ITER','830 m³','S20'],
+      ['Fusion power, projected','SPARC 140 MW · ITER 500 MW','S1'],['Fusion gain, projected','SPARC 11 · ITER 10','S1'],['Plasma volume, SPARC against ITER','About 2%','S1'],['Same ratio, 2023 paper','1 ÷ 35 = 2.9%','S3'],['Plasma volume, ITER','830 m³','S20'],
       ['Same ratio, from the formula 2π²Ra²κ','23.4 ÷ 906 = 2.6%',d],['Field pressure on axis','SPARC 59 MPa · ITER 11 MPa',d]
     ]
   };
@@ -277,14 +279,14 @@
       {name:'W7-X',what:'Measured, 2017, stellarator',t:3.5,n:6.2e19,tag:'S14',kind:'ref',at:[0,17,'middle']}],
     notes:[
       ['The SPARC point is 4 × 10²⁰ × 20 × 0.77 = 6.2 × 10²¹. It is marked as projected in table I of the 2025 paper, for 2027. The 2021 paper has the same numbers for 2025.',['S14','S15']],
-      ['It is an upper value. The authors take the ion density as equal to the electron density, but the design assumes 85% fuel ions, which gives about 5.3 × 10²¹. The mission only asks for a gain above 2.',['S14','S1']],
+      ['It is an upper value. The authors take the ion density as equal to the electron density, but the design assumes 85% fuel ions, which gives about 5.2 × 10²¹. The mission only asks for a gain above 2.',['S14','S1']],
       ['The point lies above our ignition line, yet the design gain is 11 and not infinite. The point uses values at the hot centre. Most of the plasma is cooler and thinner.',['S1','S14']]
     ]
   };
 
   const RUN_LEAD='How a pulse is planned to run. SPARC is still being assembled, so nothing here has happened yet. Each button moves the view to the part that does the work.';
   const RUN=[
-    {title:'Cool the magnets',text:'Helium at 8 K flows through the coils. The tape then carries current without loss.',tags:['S12'],go:'part',part:'tf',parts:['tf']},
+    {title:'Cool the magnets',text:'Helium at 8 K flows through the field coils. The tape then carries current without loss.',tags:['S12'],go:'part',part:'tf',parts:['tf']},
     {title:'Charge the field coils',text:'18 coils bring the field to 12.2 T in the plasma. The current stays steady during the pulse.',tags:['S1','S9'],go:'example',parts:['tf']},
     {title:'Drive the current',text:'The solenoid and the ring coils change their current. The design gives them 42 Wb of flux to drive 8.7 MA.',tags:['S1'],go:'part',part:'cs',parts:['cs','pf']},
     {title:'Shape the plasma',text:'Ring coils and copper divertor coils form two X-points, one at the top and one at the bottom.',tags:['S1'],go:'part',part:'divCoils',parts:['divCoils','pf']},
@@ -301,7 +303,8 @@
     ['December 2025','The first of the 18 field coils is delivered.',['S9']],
     ['9 April 2026','Both vessel halves and two field coils are in the hall. The owner counts about 75% of the work as done.',['S10']],
     ['5 August 2026','The owner calls SPARC almost 80% complete.',['S25']],
-    ['2 November 2026','Newest status opened here: “We’re assembling SPARC, and we expect to turn it on next year.”',['S11']]
+    ['28 August 2026','The owner says that 15 field coils have been tested.',['S13']],
+    ['2 November 2026','Newest dated status opened here: “We’re assembling SPARC, and we expect to turn it on next year.”',['S11']]
   ];
   const RUN_NOTES=[
     ['Status checked on 25 December 2026. No source opened here reports a plasma in SPARC. All plasma values on this page are design values or projections.',['S11']],
