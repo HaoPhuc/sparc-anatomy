@@ -180,7 +180,7 @@
     const partedAt=(pc,g,tone,angles,sub,o={})=>{for(const front of [false,true]){const list=angles.filter(a=>zone(a)===front);if(list.length)inst(pc,g,tone,list.map(a=>spin(a)),sub,{...o,mode:front?'front':'back'})}};
     const coilAngles=seq(18,k=>10+20*k), sectorAngles=seq(18,k=>20*k);
 
-    // ---------- Plasma. The outline table is shared with the shader in index.html ----------
+    // ---------- Plasma. The outline table is shared with the glow, plasma() in config.js ----------
     {
       const P=D.plasma,n=48;
       const lookup=(list,z)=>{let i=1;while(i<list.length-1&&list[i][1]<z)i++;const [a,b]=[list[i-1],list[i]];return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])};
