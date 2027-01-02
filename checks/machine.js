@@ -1,4 +1,4 @@
-// What makes this machine SPARC: counts, positions and the shape of the plasma inside the wall.
+// What only SPARC can get wrong: counts and positions from the sources, the plasma inside the wall and its own view rules.
 await settle();
 const D=MachineGeometry.D,of=id=>A.piecesOf.get(id),mesh=(pc,sub)=>pc.children.find(m=>m.userData.sub===sub);
 const deg=pc=>((pc.parent.rotation.z*180/Math.PI)%360+360)%360,count=(id,n,text)=>ok(of(id).length===n,text+' ('+of(id).length+')');
@@ -21,14 +21,20 @@ const at=(line,y)=>{for(let i=1;i<line.length;i++){const [p,q]=[line[i-1],line[i
 const outer=[...D.wall.shoulder,...D.wall.limiter],gaps=D.plasma.line.map(([x,y])=>{const q=Math.abs(y),i=at(D.wall.inner,q),o=at(outer,q);return x<170&&i!=null?x-i:o!=null?o-x:9});
 ok(Math.min(...gaps)>.5,'the drawn plasma edge stays inside the first wall, closest '+Math.min(...gaps).toFixed(1)+' cm');
 ok(D.plasma.legs.every(l=>Math.hypot(l[0][0]-D.plasma.xr,l[0][1]-D.plasma.zx)<.1),'all legs start at an X-point');
-// Overview drawing, size comparison and view controls.
-ok(document.querySelectorAll('#inspBody .winding path').length===19,'the overview drawing shows 18 coils and the solenoid');
-document.querySelector('#inspBody .why').click();
+// The comparison with ITER: the card in the Machine pane and its dialog.
+const why=document.querySelector('#inspBody .why');
+ok(why&&why.textContent.includes(A.docs.SIZE.title)&&why.textContent.includes(A.docs.SIZE.short),'the Machine pane offers the size comparison');
+why.click();
 const dialog=document.getElementById('dialog'),text=dialog.textContent;
 ok(dialog.open&&dialog.querySelectorAll('.sizes .section').length===2&&/12\.2 T/.test(text)&&/5\.3 T/.test(text)&&/projection/.test(text),'the size comparison opens with both fields and calls the gains projections');
 const own=dialog.querySelector('.section.own').getBBox(),ref=dialog.querySelector('.section.ref').getBBox();
 ok(Math.abs(own.width/ref.width-.57/2)<.01,'both plasma sections share one scale');
+ok(dialog.querySelectorAll('h3').length===A.docs.SIZE.steps.length+1&&dialog.querySelectorAll('table tr').length===A.docs.SIZE.rows.length,'every step and number is listed');
+ok(dialog.querySelectorAll('p .ref').length===A.docs.SIZE.steps.reduce((n,s)=>n+s[2].length,0),'every step links its sources');
 document.getElementById('closeDialog').click();
+ok(!dialog.open,'the comparison closes');
+// Overview drawing and view controls.
+ok(document.querySelectorAll('#inspBody .winding path').length===19,'the overview drawing shows 18 coils and the solenoid');
 ok(of('vessel').filter(p=>!p.children[0].visible).length===6,'the cutaway opens six vessel sectors');
 document.querySelector('#plasmaSwitch').click();await settle();
 ok(!A.state.plasma&&!of('plasma')[0].children[0].visible&&location.hash.includes('plasma=0'),'plasma switch uncovers the wall and updates the link');
@@ -39,10 +45,21 @@ A.setMode('explode');await settle();
 ok(!of('cryostat').some(p=>p.children.some(m=>m.visible)),'the exploded view leaves the cryostat out');
 const cryo=document.getElementById('bOuterVessel');
 ok(cryo.disabled&&cryo.getAttribute('aria-pressed')==='false','its button is off in the exploded view');
+ok(/Exploded, without cryostat/.test(document.getElementById('status').textContent),'the exploded view announces it');
 A.select('cryostat',of('cryostat')[0]);await settle();
 ok(of('cryostat').some(p=>p.children.some(m=>m.visible)),'choosing the cryostat brings it back');
 A.select(null);A.setMode('cut');await settle();
+ok(of('cryostat').some(p=>p.children.some(m=>m.visible)),'the cutaway shows the cryostat again');
 ok(!cryo.disabled&&cryo.getAttribute('aria-pressed')==='true','the button works again in the cutaway');
+// In the cutaway a cut sector stays away until that piece is chosen.
+const cutAway=of('vessel').filter(p=>p.userData.front),isDrawn=p=>p.children.some(m=>m.visible);
+A.select('vessel',of('vessel').find(p=>!p.userData.front));await settle();
+ok(cutAway.length===6&&!cutAway.some(isDrawn),'choosing another sector leaves the cut ones away');
+A.select('vessel',cutAway[0]);await settle();
+ok(isDrawn(cutAway[0])&&!cutAway.slice(1).some(isDrawn),'choosing a cut sector brings back that one only');
+// A link that names no view opens in the cutaway.
+A.select(null);A.setMode('full');await settle();A.applyLink('#theme=lab');await settle();
+ok(A.state.cut,'a link without a view opens in the cutaway');
 const before=A.linkOf().split('view=')[1];
 A.select('divertor',of('divertor')[2]);await settle();
 ok(A.linkOf().split('view=')[1]===before,'selection leaves the camera unchanged');
@@ -61,6 +78,7 @@ ok([...document.querySelectorAll('#inspBody dl.history dd')].every(d=>d.querySel
 ok(/still being assembled/.test(document.getElementById('inspBody').textContent),'the run guide says that SPARC has not run yet');
 A.showPane('chart');
 const pts=document.querySelectorAll('#inspBody .lawson .pt.own');
-ok(pts.length===1&&pts[0].classList.contains('projected')&&/SPARC, projected/.test(document.querySelector('.lawson').textContent),'the only SPARC point is marked projected');
+ok(pts.length===1&&/SPARC, projected/.test(document.querySelector('.lawson').textContent),'the only SPARC point is labelled projected');
+ok(pts[0].classList.contains('projected')&&document.querySelectorAll('#inspBody .lawson .pt.projected').length===2,'the SPARC and ITER points are drawn hollow');
 ok(A.docs.LAWSON.points.every(p=>/^(Projection|Measured)/.test(p.what)),'every point says whether it is measured or projected');
 return out;

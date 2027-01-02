@@ -334,5 +334,7 @@
   const spec=(id,key)=>PARTS.find(p=>p.id===id).specs.find(r=>r[0]===key);
   const HEADLINE=[['tf','Field on axis, design','Field, design'],['plasma','Major radius, design','Major radius'],['plasma','Fusion gain Q, projected','Gain Q, projected'],['plasma','Fusion power, projected','Power, projected']]
     .map(([id,key,label])=>[label,spec(id,key)[1],spec(id,key)[2]]);
-  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,SIZE,RUN_LEAD,RUN,HISTORY,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
+  const HISTORY_TITLE='History and status';
+  const HELP=[['Open a field coil','Inspect the toroidal field coils and press Take apart, or use the button in the overview. The arrows beside All go through the steps. Click a plate to read its sheet.']];
+  root.MACHINE_DOCS={VESSEL_VIEW,IDENTITY,EXAMPLE,HEADLINE,SIZE,RUN_LEAD,RUN,HISTORY,HISTORY_TITLE,HELP,RUN_NOTES,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN,LAWSON,INSTALL};
 })(globalThis);

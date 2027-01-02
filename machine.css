@@ -1,0 +1,28 @@
+/* SPARC only: thinner lines for its drawing, which has many close ones. */
+#inspPanel .winding{stroke-width:4}
+#inspPanel .winding .stack,#inspPanel .winding .bands{stroke-width:6}
+
+/* The size comparison with ITER: a small card in the overview, the full argument in the dialog. */
+.sizes .axis{stroke:var(--muted);stroke-width:.04;stroke-dasharray:.25 .12 .05 .12}
+.sizes .bar{stroke:var(--muted);stroke-width:.07}
+.sizes .section{stroke-width:.09;stroke-linejoin:round}
+.sizes .section.own{fill:#f6509e;stroke:var(--hi)}
+.sizes .section.ref{fill:none;stroke:var(--muted)}
+.sizes text{font:500 .5px/1 var(--sans);fill:var(--muted)}
+.sizes text.own{fill:var(--ink);font-weight:650}
+.sizes text.field{font-weight:650}
+#dialog .sizes{display:block;width:min(100%,430px);margin:0 auto 12px}
+#inspPanel #inspBody .why{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:8px 12px 8px 8px;text-align:left;grid-column:1/-1}
+#inspBody .why .sizes{flex:none;width:92px;height:auto}
+#inspBody .why .sizes text{display:none}
+#inspBody .why span{display:block;font:400 13px/1.4 var(--sans);color:var(--muted)}
+#inspBody .why strong{display:block;color:var(--hi-text);font:600 13px/1.35 var(--sans);margin-bottom:2px}
+#inspBody .why:hover strong{text-decoration:underline}
+/* Low windows keep one line, so the parts list and the footer stay in view. */
+@media(min-width:961px) and (max-height:860px){
+ #inspPanel #inspBody .why{margin-top:6px;padding:4px 10px;min-height:32px}
+ #inspBody .why .sizes,#inspBody .why span span{display:none}
+ #inspBody .why strong{margin:0}
+}
+[data-theme=dark] #inspPanel #inspBody .why{margin-top:6px}
+@media(min-height:861px){[data-theme=dark] #inspPanel #inspBody .why{padding-block:6px}}
