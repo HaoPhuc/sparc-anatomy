@@ -1,20 +1,15 @@
 # STATUS (resume here)
 
-Updated 2026-12-28.
+Updated 2027-01-02. Moved to frame package 2.2.0, on the branch `frame-2.2.0`.
 
 ## Done
-- Sources read. V2 cross-section taken from figure 2 of the 2020 overview.
-- Geometry, sourced data, size comparison with ITER, page text, artwork.
-- Independent review done and its findings worked in.
-- README, AGENTS, THIRD-PARTY, hub entry and transparent hub images.
-- Last runs on the packed version: data check in release mode, smoke 196, parity 76 of 76, layout gate 2,970 in four themes, offline copy. All without failures.
-- Screenshots looked at in four themes at 1440x900 and 390x844.
+- Own files written, copied viewer removed.
+- The size comparison with ITER, the hollow projected points and the cryostat rules of the exploded view work through the slots of frame 2.2.0.
+
+## Checks
+- `npm run release` on 2027-01-02 with the public frame 2.2.0: data, parity 76, offline 69, smoke 213 and gate 3717, no failures.
+- `numberedNames` in `package.json` tells the gate why the sectors carry numbers.
 
 ## Next
-- Nothing open in the build. Publishing and the hub entry are for the owner to decide.
-
-## Not tested
-- Real phones and tablets, Firefox and Safari, voice and hand input.
-
-## Open questions
-- See "Open data gaps" in README.md.
+- A merge into `main` updates the live site, so the owner decides.
+- The pictures in `hub/` are the old ones. New ones from `fusion-frame pictures sparc` name the coil picture `sparc-detail.webp`, so `hub/hub-entry.json` would need that name.

@@ -2,7 +2,14 @@
 
 An interactive 3D study model of SPARC, the compact high-field tokamak of Commonwealth Fusion Systems in Devens, Massachusetts, designed together with MIT.
 
-Open **index.html** in a browser with WebGL. No install, build step, account or server is needed. Keep `vendor/`, the CSS files, `data.js` and `machine.js` beside it. **SPARC.html** is the same viewer in one portable file.
+The viewer is the shared package [fusion-anatomy-frame](https://github.com/HaoPhuc/fusion-anatomy-frame), pinned in `package.json`. This repository holds what makes SPARC itself.
+
+```sh
+npm install
+npm run build
+```
+
+The build writes the site to `dist/`. Open `dist/index.html` in a browser with WebGL, or `dist/SPARC.html`, the same viewer in one portable file.
 
 **Reference only.** Positions come from a published cross-section. Shapes that are not public are drawn as schematic and say so on their sheets. Do not use this model for engineering, installation or operation.
 
@@ -75,20 +82,37 @@ Where two sources or two dates disagree, both are listed and nothing is averaged
 - Fusion gain: 11 with the simple method, 9 with the detailed one. Both are projections
 - Fasteners, torque, seals and procedures
 
+## Files
+
+| File | Holds |
+| --- | --- |
+| `data.js` | Parts, values with their tags, sources, joints, run guide, history, the comparison with ITER and the Lawson points |
+| `machine.js` | The geometry, from one table of sizes `D` |
+| `config.js` | Scale, opening view, material key, coil drawing, comparison with ITER and the plasma glow |
+| `machine.css`, `checks/machine.js` | Styles and tests only SPARC needs |
+| `page/` | Title, icon and header mark |
+| `hub/` | Entry and pictures for the hub |
+
 ## Checks
 
-Node 22, Chrome or Edge, and Python with Pillow for the hub images. Run one browser suite at a time. `CHECK_FLAGS=--use-angle=d3d11` makes them use the graphics card on Windows.
+You need Node 22 or newer and Chrome, Edge or Chromium. On Windows, set the environment variable `CHECK_FLAGS` to `--use-angle=d3d11` to use the graphics card, which is much faster.
 
+```sh
+npm run check
+npm run release
 ```
-node checks/check-data.mjs data.js --cite-file index.html --cite-file data.js --release
-node checks/check.mjs . checks/smoke.json out/smoke
-node checks/check.mjs . checks/parity.json out/parity
-node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states checks/states.json --drawn-elsewhere plasma --numbered-ok > out/gate.json
-node checks/check.mjs . out/gate.json out/gate
-node checks/pack.mjs
-node checks/check.mjs . checks/offline.json out/offline
-node hub/render.mjs
-```
+
+`check` covers the data, the shared features, the offline copy and the smoke tests with `checks/machine.js`. `release` adds the layout gate in the four themes and rejects draft values. Screenshots are written to `out/`.
+
+The pictures in `hub/` were made before the move to the package. `npx fusion-frame pictures sparc` makes new ones (it needs Python with Pillow), and names the coil picture `sparc-detail.webp` where `hub/hub-entry.json` still says `sparc-coil.webp`.
+
+## Publish
+
+`vercel.json` installs the pinned package, runs `npm run build` and serves `dist/`. Any static host can serve that folder, also under a subfolder. Hand input needs HTTPS.
+
+## Credits
+
+Three.js (MIT) and the Archivo and Red Hat Mono fonts (OFL) come with the frame package. See [THIRD-PARTY.md](THIRD-PARTY.md). No photograph, drawing or CAD file from any source is included.
 
 <!-- fusion-anatomy-machines:start -->
 ## All Fusion Anatomy machines

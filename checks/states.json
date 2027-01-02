@@ -1,1 +1,0 @@
-{"home": "", "closed": "A.setMode('full')", "exploded": "A.setMode('explode')", "inspect": "A.setMode('cut');A.inspect('ports')", "apart": "A.setApart(true)", "coil": "A.endInspect();A.openExample()", "run": "A.endInspect();A.showPane('run')"}
